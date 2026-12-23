@@ -1,0 +1,13 @@
+partdown 2
+part "Silnik 3660" {
+  bought
+  designation "Silnik bezszczotkowy 3660, ok. 3150 KV, wał 5 mm, 3S"
+  mass 270 g
+  color "#3f8fd6"
+  // rough: the end bells and fins are simplified.
+  sketch can_plan on xz(0) { can = circle(d: 36) - spin(rect(3, 1.4, center: [17.6, 0]), count: 20) }
+  can = extrude(can_plan, 60, down: true)
+  frame face = place(origin: [0, 60, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch shaft_plan on can.back { shaft = circle(d: 5) }
+  shaft = extrude(shaft_plan, 18)
+}

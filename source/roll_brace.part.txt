@@ -1,0 +1,16 @@
+partdown 2
+part "Zastrzał pałąka" {
+  material "PLA"
+  color "#ff6a1a"
+  made by print(walls: 5, infill: 40)
+  or made by print(walls: 5, infill: 40), material "PETG"
+  sketch face on yz(66) {
+    strut = stroke([[78, 228], [100, 222], [158, 158]], width: 8)
+    foot = rect(24, 4, center: [158, 156])
+    clear = rect(20, 20, center: [70, 226])
+    outline = strut + foot - clear - rect(60, 12, center: [158, 148])
+  }
+  brace = extrude(face, 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(brace.right, at: [0, 0])
+}

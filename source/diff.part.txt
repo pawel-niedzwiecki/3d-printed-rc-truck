@@ -1,0 +1,16 @@
+partdown 2
+part "Dyferencjał 38T" {
+  bought
+  designation "HSP 02024, dyferencjał 38T, 45 x 38 mm"
+  mass 43 g
+  color "#a9b0b8"
+  // rough: the case and cups are simplified; only 45 x 38 mm is known, so measure the bearing journal.
+  sketch case_half on xy { half = polygon([[-22.5, 0], [-22.5, 4.98], [-13, 4.98], [-13, 12], [4, 12], [4, 14], [7.8, 18], [7.8, 12], [13, 12], [13, 4.98], [22.5, 4.98], [22.5, 0]]) }
+  case = revolve(case_half, axis: x)
+  sketch outer_teeth on yz(6.045) { teeth = gear(38, module: 0.93, cone: 71.1 deg, backlash: 0.1) }
+  sketch inner_teeth on yz(4.456) { teeth = gear(38, module: 0.6854, cone: 71.1 deg, backlash: 0.074) }
+  ring_teeth = loft([outer_teeth, inner_teeth])
+  cup_right = hole(case.right, at: [0, 0], d: 8, depth: 6.5)
+  cup_left = hole(case.left, at: [0, 0], d: 8, depth: 6.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

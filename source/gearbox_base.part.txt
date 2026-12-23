@@ -1,0 +1,45 @@
+partdown 2
+part "Dół przekładni" {
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#666e78"
+  made by print(walls: 5, infill: 50)
+  or made by print(walls: 5, infill: 50), material "PA12-CF" (density: 0.00106 g/mm3)
+  or made by print(walls: 5, infill: 50), material "PLA", warning "PLA mięknie przy około 55-60 °C, a tu grzeje silnik lub przekładnia."
+  sketch plan on xy(44) { outline = rect(46, 65, center: [0, -4.5]) + rect(28, 24, center: [0, 35]) }
+  box = extrude(plan, 22)
+  // Wide ears carry the hinge pins of the lower arms.
+  sketch ear_side on xz { ears = polygon([[-35, 44], [35, 44], [35, 53], [31, 57], [-31, 57], [-35, 53]]) }
+  front_ears = extrude(ear_side, 6.5, from: 30.5)
+  back_ears = extrude(ear_side, 6.5, from: -37)
+  sketch link_plan on xy(44) { bridge = rect(46, 12, center: [0, 31]) }
+  bridge = extrude(link_plan, 13)
+  // rough: fit both sizes to the bearing that suits your diff.
+  param seat_d: length = 15.1 in 12..20 "Gniazdo łożyska dyferencjału"
+  param seat_w: length = 4.2 in 3..6 "Szerokość łożyska dyferencjału"
+  // Room for the ring gear, the case and the two diff bearings.
+  sketch cavity_half on xy(66) { room = polygon([[-23, 0], [-23, 6.8], [-14 - seat_w, 6.8], [-14 - seat_w, seat_d / 2], [-14, seat_d / 2], [-14, 13.5], [-11.5, 13.5], [-11.5, 20.3], [11.5, 20.3], [11.5, 13.5], [14, 13.5], [14, seat_d / 2], [14 + seat_w, seat_d / 2], [14 + seat_w, 6.8], [23, 6.8], [23, 0]]) }
+  cavity = cut(cavity_half, axis: x)
+  // Room for the bevel pinion and its two bearings.
+  sketch nose_half on xy(66) { room = polygon([[0, 10], [7.6, 10], [7.6, 21], [4.2, 23.8], [5.05, 23.8], [5.05, 28], [4.2, 28], [4.2, 40.8], [5.05, 40.8], [5.05, 47], [0, 47]]) }
+  pinion_room = cut(nose_half, axis: y)
+  // A cord of silicone in this groove keeps sand and grease where they belong.
+  sketch seal_plan on xy(66) {
+    left = stroke([[-16.2, 9], [-16.2, 16], [-12.6, 21.4], [-6.4, 23.5], [-6.4, 46]], width: 1.3)
+    right = stroke([[16.2, 9], [16.2, 16], [12.6, 21.4], [6.4, 23.5], [6.4, 46]], width: 1.3)
+    front = stroke([[-16.2, -9], [-16.2, -16], [-12.6, -21.4], [12.6, -21.4], [16.2, -16], [16.2, -9]], width: 1.3)
+  }
+  seal_groove = cut(seal_plan, depth: 0.8)
+  hinge_pins = hole(front_ears.front, at: [[29, 50], [-29, 50]], d: 3.05, depth: 72.7)
+  tower_screws = hole(box.front, at: [[12, 54], [-12, 54]], d: 3.4, depth: 12)
+  // Nuts drop in from the joint, and the cap traps them.
+  sketch nut_plan on xy(66) { nuts = rect(5.7, 2.7, center: [12, -29.5]) + rect(5.7, 2.7, center: [-12, -29.5]) }
+  nut_slots = cut(nut_plan, depth: 15)
+  long_screws = hole(box.bottom, at: mirrored([[19, 23]], across: both), d: 3.4)
+  nose_screws = hole(box.bottom, at: [[10, -36], [-10, -36]], d: 3.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame hinge_r = place(origin: [29, 0, 50], z: [0, 1, 0], x: [1, 0, 0])
+  frame hinge_l = place(origin: [-29, 0, 50], z: [0, 1, 0], x: [-1, 0, 0])
+  frame shaft_r = place(origin: [19, 0, 66], z: [0, 1, 0], x: [1, 0, 0])
+  frame shaft_l = place(origin: [-19, 0, 66], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(box.bottom, at: [0, 0])
+}

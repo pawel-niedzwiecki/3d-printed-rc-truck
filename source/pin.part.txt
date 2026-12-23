@@ -1,0 +1,11 @@
+partdown 2
+part "Sworzeń 3 mm" {
+  bought
+  param length: length = 71 in 20..90 "Długość"
+  designation "Pręt stalowy hartowany 3 x {length} mm"
+  material "1018 steel"
+  color "#d5d9dd"
+  sketch plan on xz { rod = circle(d: 3) }
+  rod = extrude(plan, length, both: true)
+  frame mid = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,43 @@
+partdown 2
+part "Zwrotnica" {
+  material "PLA"
+  color "#c9cfd6"
+  made by print(walls: 8, infill: 100)
+  or made by print(walls: 8, infill: 100), material "PETG"
+  or made by print(walls: 8, infill: 100), material "PA12-CF" (density: 0.00106 g/mm3)
+  param caster: angle = 8 in 0..12 "Pochylenie osi skrętu"
+  let s = sin(caster)
+  let c = cos(caster)
+  frame king = place(origin: [104, 0, 57.5], z: [0, s, c], x: [1, 0, 0])
+  // The barrel holds both wheel bearings.
+  frame bore = place(origin: [99, 0, 57.5], z: [1, 0, 0], x: [0, 1, 0])
+  sketch barrel_plan on bore { ring = rect(22, 22, corner: 5) }
+  barrel = extrude(barrel_plan, 15)
+  // The knuckle turns on short king pins above and below.
+  sketch king_plan on king { boss = rect(13.5, 16.5, corner: 4) }
+  bosses = extrude(king_plan, 28.4, from: -14.2)
+  // The steering arm points toward the middle of the car.
+  sketch arm_plan on king { lever = stroke([[0, 0], [2, 10], [0, 20]], width: 8) + circle(d: 8.5, center: [0, 20]) }
+  lever = extrude(arm_plan, 5.4, from: 5.5)
+  frame inboard = place(origin: [99, 0, 57.5], z: [-1, 0, 0], x: [0, 1, 0])
+  frame outboard = place(origin: [114, 0, 57.5], z: [1, 0, 0], x: [0, 1, 0])
+  through = hole(outboard, at: [0, 0], d: 8)
+  middle = hole(inboard, at: [0, 0], d: 12, depth: 10)
+  inner_bearing = hole(inboard, at: [0, 0], d: 15.1, depth: 4.3)
+  outer_bearing = hole(outboard, at: [0, 0], d: 10.1, depth: 4.1)
+  frame king_top = place(origin: [104, 14.2 * s, 57.5 + 14.2 * c], z: [0, s, c], x: [1, 0, 0])
+  frame king_low = place(origin: [104, -14.2 * s, 57.5 - 14.2 * c], z: [0, -s, -c], x: [1, 0, 0])
+  king_screws_top = hole(king_top, at: [0, 0], d: 3.3, depth: 7)
+  king_screws_low = hole(king_low, at: [0, 0], d: 3.3, depth: 7)
+  // Steel nuts sit trapped here, so no plastic thread holds the wheel.
+  sketch nut_plan on king { slot = rect(5.7, 11, center: [0, -2.6]) }
+  top_nut_slot = cut(nut_plan, depth: 2.7, from: -12.2)
+  low_nut_slot = cut(nut_plan, depth: 2.7, from: 9.5)
+  frame tie_seat = place(origin: [104, 20 * c + 11.5 * s, 57.5 + 11.5 * c - 20 * s], z: [0, s, c], x: [1, 0, 0])
+  tie_stud = hole(tie_seat, at: [0, 0], d: 3.1, depth: 6)
+  frame axle = place(origin: [104, 0, 57.5], z: [1, 0, 0], x: [0, 1, 0])
+  frame inner_ring = place(origin: [99.1, 0, 57.5], z: [1, 0, 0], x: [0, 1, 0])
+  frame outer_ring = place(origin: [110, 0, 57.5], z: [1, 0, 0], x: [0, 1, 0])
+  frame tie = place(origin: [104, 22.03, 70.56], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(barrel.side(ring.left), at: [0, 0])
+}

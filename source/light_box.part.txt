@@ -1,0 +1,12 @@
+partdown 2
+part "Sterownik świateł" {
+  bought
+  designation "Sterownik świateł RC, min. 6 wyjść, z wtyczką 6-pin do odbiornika i BEC 5 V, maks. 45 x 30 x 11 mm"
+  mass 14 g
+  color "#3f9a5b"
+  sketch plan on xy(141.6) { box = rect(44, 30, center: [-36, 112], corner: 2) }
+  box = extrude(plan, 11)
+  sketch plug_plan on xy(143) { plug = rect(16, 9, center: [-36, 92.8]) }
+  plug = extrude(plug_plan, 6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

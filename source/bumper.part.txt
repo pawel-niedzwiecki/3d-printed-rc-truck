@@ -1,0 +1,20 @@
+partdown 2
+part "Zderzak" {
+  material "TPU" (density: 0.00121 g/mm3)
+  color "#5a6068"
+  made by print(walls: 5, infill: 25)
+  or made by print(walls: 4, infill: 20), material "PLA", warning "Twardy zderzak pęknie zamiast się ugiąć."
+  // A soft wide bar with hollow bays is meant to give way first.
+  sketch plan on xy(46) { bar = polygon([[-90, -212], [-62, -225], [62, -225], [90, -212], [92, -222], [64, -239], [-64, -239], [-92, -222]], corner: 2) }
+  bar = extrude(plan, 38)
+  sketch mount_plan on xy(44) { tongue = polygon([[-30, -191.4], [30, -191.4], [36, -228], [-36, -228]]) }
+  tongue = extrude(mount_plan, 14)
+  sketch bay_plan on xz(250) { bays = polygon([[-54, 56], [-22, 56], [-18, 75], [-54, 75]], corner: 3) + polygon([[54, 56], [22, 56], [18, 75], [54, 75]], corner: 3) + polygon([[-13, 63], [13, 63], [10, 75], [-10, 75]], corner: 3) }
+  bays = cut(bay_plan, depth: 60)
+  sketch chin_side on yz { chin = polygon([[-245, 40], [-245, 60], [-222, 40]]) }
+  chin = cut(chin_side)
+  screw_holes = hole(tongue.bottom, at: [[20, 195], [-20, 195]], d: 3.4)
+  insert_seats = hole(tongue.top, at: [[20, -195], [-20, -195]], d: 6, depth: 6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(bar.top, at: [0, 0])
+}

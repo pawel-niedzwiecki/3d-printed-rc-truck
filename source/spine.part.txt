@@ -1,0 +1,20 @@
+partdown 2
+part "Kręgosłup z łożyskiem wału" {
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#666e78"
+  made by print(walls: 5, infill: 50)
+  or made by print(walls: 5, infill: 50), material "PA12-CF" (density: 0.00106 g/mm3)
+  or made by print(walls: 5, infill: 50), material "PLA", warning "PLA mięknie przy około 55-60 °C, a tu grzeje silnik lub przekładnia."
+  // The spine bridges the chassis joint and keeps the battery off the shaft.
+  sketch plan on xy(44) { outline = rect(15, 125, center: [0, -0.5]) }
+  beam = extrude(plan, 14)
+  sketch post_side on xz(69) { outline = polygon([[-7.5, 44], [7.5, 44], [7.5, 71], [5, 74], [-5, 74], [-7.5, 71]]) }
+  post = extrude(post_side, 7, down: true)
+  shaft_bore = hole(post.front, at: [0, 66], d: 8)
+  bearing_seat = hole(post.front, at: [0, 66], d: 10.1, depth: 4.2)
+  screw_holes = hole(beam.bottom, at: [[0, 46], [0, 26], [0, 10], [0, -10], [0, -40]], d: 3.4)
+  insert_holes = hole(beam.top, at: [[0, -46], [0, -26], [0, -10], [0, 10], [0, 40]], d: 4, depth: 8)
+  mount_inserts = hole(beam.back, at: [[-4, 51], [4, 51]], d: 4, depth: 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(beam.bottom, at: [0, 0])
+}

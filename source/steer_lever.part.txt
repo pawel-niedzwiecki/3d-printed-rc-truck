@@ -1,0 +1,13 @@
+partdown 2
+part "Dźwignia skrętu" {
+  material "PLA"
+  color "#ff6a1a"
+  made by print(walls: 8, infill: 100)
+  or made by print(walls: 8, infill: 100), material "PETG"
+  or made by machine, material "6061-T6"
+  sketch plan on xy { lever = slot(from: [0, 0], to: [0, -20], width: 11, end_width: 8.5) - circle(d: 3.2) - circle(d: 3.2, center: [0, -20]) }
+  lever = extrude(plan, 4)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [0, -20, 4], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(lever.bottom, at: [0, 0])
+}

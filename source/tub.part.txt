@@ -1,0 +1,49 @@
+partdown 2
+part "Podwozie (połowa)" {
+  material "PLA"
+  color "#666e78"
+  made by print(walls: 5, infill: 40)
+  or made by print(walls: 5, infill: 40), material "PETG"
+  or made by print(walls: 5, infill: 40), material "PA12-CF" (density: 0.00106 g/mm3)
+  param half: count = 0 in 0..1 "0 tył, 1 przód"
+  param floor_t: length = 4 in 3..6 "Grubość podłogi"
+  let edge = [[-30, -200], [30, -200], [29.4, -192], [29.4, -107], [68, -88], [68, 88], [29.4, 107], [29.4, 192], [30, 200], [-30, 200], [-29.4, 192], [-29.4, 107], [-68, 88], [-68, -88], [-29.4, -107], [-29.4, -192]]
+  // The floor carries everything; its narrow ends clear the steered tyres.
+  sketch floor_plan on xy(40) { outline = polygon(edge, corner: 4) }
+  floor = extrude(floor_plan, floor_t)
+  // These posts hold the steering servo by its ears.
+  sketch servo_plan on xy(40) { posts = rect(6.5, 20, center: [9.5, -80], corner: 1) + rect(5.4, 20, center: [57.1, -80], corner: 1) }
+  servo_posts = extrude(servo_plan, 21)
+  // The left steering lever turns on this post.
+  sketch idler_plan on xy(40) { post = circle(d: 11, center: [-23, -80]) + rect(22, 5, center: [-32, -80]) }
+  idler_post = extrude(idler_plan, 33)
+  sketch idler_slope on xz(-70) { slope = polygon([[-44, 50], [-44, 80], [-29, 80]]) }
+  idler_ramp = cut(idler_slope)
+  // Low walls keep the battery from sliding.
+  sketch stop_plan on xy(40) { stops = rect(40, 5.3, center: [-34, -75.1]) + rect(33, 5, center: [-41.5, 70.95]) + rect(18, 2, center: [-18.6, 69.2]) }
+  // A low wall closes the cover under the shaft coupling.
+  sketch cover_plan on xy(40) { gate = rect(12, 2.4, center: [0, 85.6]) }
+  cover_gate = extrude(cover_plan, 19)
+  battery_stops = extrude(stop_plan, 20)
+  // This bridge holds the switch that cuts the lights' supply.
+  sketch switch_plan on yz(48.2) { bridge = polygon([[20, 40], [20, 66], [46, 66], [46, 40], [42.5, 40], [42.5, 63.5], [23.5, 63.5], [23.5, 40]]) }
+  switch_bridge = extrude(switch_plan, 11.6)
+  sketch opening_plan on xy(66) { opening = rect(9, 13.6, center: [54, 33]) }
+  switch_opening = cut(opening_plan, depth: 3)
+  // Slots for the hook-and-loop battery strap.
+  sketch strap_plan on xy(44) { slots = repeat(rect(2.4, 21, corner: 1), at: [[-58.7, -32], [-58.7, 32], [-8.9, -32], [-8.9, 32]]) }
+  strap_slots = cut(strap_plan, depth: 4)
+  // Long screws from below clamp skid plate, floor, gearbox and cap together.
+  gearbox_screws = hole(floor.bottom, at: mirrored([[19, 122], [19, 168], [10, 109]], across: both), d: 3.4)
+  spine_screws = hole(floor.bottom, at: [[0, -46], [0, -26], [0, -10], [0, 10], [0, 40]], d: 3.4, countersink_d: 6.4)
+  sill_screws = hole(floor.bottom, at: mirrored([[64, 14], [64, 44], [64, 74]], across: both), d: 3.4, countersink_d: 6.4)
+  motor_screws = hole(floor.bottom, at: [[26, -77], [44, -77], [14.2, -11.5], [44.2, -11.5]], d: 3.4, countersink_d: 6.4)
+  bumper_screws = hole(floor.bottom, at: mirrored([[20, 195]], across: both), d: 3.4, countersink_d: 6.4)
+  servo_screws = hole(servo_posts.top, at: [[9.5, -85], [9.5, -75], [57.3, -85], [57.3, -75]], d: 2.5, depth: 14)
+  idler_screw = hole(idler_post.top, at: [-23, -80], d: 4, depth: 8)
+  seam = split(by: xz, half: half)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame light_switch = place(origin: [54, 33, 66], z: [0, 0, 1], x: [1, 0, 0])
+  frame idler = place(origin: [-23, -80, 73.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, [100, -100][half], 40], z: [0, 0, -1])
+}

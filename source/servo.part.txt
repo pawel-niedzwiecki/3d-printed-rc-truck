@@ -1,0 +1,16 @@
+partdown 2
+part "Serwo skrętu" {
+  bought
+  designation "Serwo niskoprofilowe metalowe, ok. 41 x 20 x 26 mm, min. 15 kg cm, 25T"
+  mass 48 g
+  color "#7f8890"
+  sketch plan on xy(44) { body = rect(41, 20, center: [33.5, -80], corner: 1) }
+  body = extrude(plan, 26)
+  sketch ear_plan on xy(61) { ears = rect(53, 18, center: [33.4, -80], corner: 1) }
+  ears = extrude(ear_plan, 2.5)
+  sketch spline_plan on xy(70) { spline = circle(d: 5.9, center: [23, -80]) }
+  spline = extrude(spline_plan, 5.8)
+  ear_holes = hole(ears.top.near([9.5, -80, 63.5]), at: [[9.5, -85], [9.5, -75]], d: 4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame horn = place(origin: [23, -80, 73.5], z: [0, 0, 1], x: [1, 0, 0])
+}

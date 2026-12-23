@@ -1,0 +1,37 @@
+partdown 2
+part "Mocowanie silnika" {
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#666e78"
+  made by print(walls: 5, infill: 50)
+  or made by print(walls: 5, infill: 50), material "PA12-CF" (density: 0.00106 g/mm3)
+  or made by print(walls: 5, infill: 50), material "PLA", warning "PLA mięknie przy około 55-60 °C, a tu grzeje silnik lub przekładnia."
+  param gear_gap: length = 29.2 in 27..32 "Rozstaw osi zębatek"
+  // The plate holds the motor and the rear shaft bearing in line.
+  sketch face on xz(-62) { outline = polygon([[-9, 44], [51, 44], [51, 84], [46, 91.5], [10, 91.5], [-9, 88]], corner: 2) }
+  plate = extrude(face, 7, down: true)
+  // The foot sits under the pinion, clear of the big gear.
+  sketch foot_plan on xy(44) { foot = rect(29, 15, center: [36.5, 76]) }
+  foot = extrude(foot_plan, 7)
+  sketch rib_side on yz(48) { rib = polygon([[68, 44], [83.5, 44], [83.5, 53], [68, 84]]) }
+  rib = extrude(rib_side, 3)
+  sketch rib_side_b on yz(33.5) { rib = polygon([[68, 44], [83.5, 44], [83.5, 50], [68, 54]]) }
+  rib_b = extrude(rib_side_b, 3)
+  sketch motor_cuts on plate.front {
+    boss = slot(from: [gear_gap - 1, 66], to: [gear_gap + 1.5, 66], width: 13)
+    left_slot = slot(from: [gear_gap - 13.5, 66], to: [gear_gap - 11, 66], width: 3.3)
+    right_slot = slot(from: [gear_gap + 11.5, 66], to: [gear_gap + 14, 66], width: 3.3)
+    vents = repeat(slot(from: [-6, 0], to: [6, 0], width: 4), at: [[gear_gap, 81], [gear_gap, 52]])
+  }
+  motor_slots = cut(motor_cuts, depth: 7)
+  shaft_bore = hole(plate.back, at: [0, 66], d: 8)
+  bearing_seat = hole(plate.back, at: [0, 66], d: 10.1, depth: 4.2)
+  spine_screws = hole(plate.back, at: [[-4, 51], [4, 51]], d: 3.4, countersink_d: 6.2)
+  // Screws for the gear cover pass above the motor.
+  cover_screws = hole(plate.front, at: [[16, 86.5], [43.8, 81.6]], d: 3.4)
+  frame cover_heads = axis(cover_screws, at: plate.front)
+  foot_screws = hole(foot.bottom, at: [[26, -77], [44, -77]], d: 3.4)
+  foot_inserts = hole(foot.top, at: [[26, 77], [44, 77]], d: 4, depth: 5)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame motor_seat = place(origin: [gear_gap, 62, 66], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 0])
+}

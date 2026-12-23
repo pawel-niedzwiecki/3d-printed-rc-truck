@@ -1,0 +1,16 @@
+partdown 2
+part "Płyta ślizgowa" {
+  material "PETG"
+  color "#ff6a1a"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PLA"
+  // This cheap plate takes the scrapes and spreads the hits.
+  sketch side on yz { outline = polygon([[-52, 40], [48, 40], [44, 36.5], [-46, 36.5]]) }
+  plate = extrude(side, 66, both: true)
+  screw_holes = hole(plate.bottom, at: mirrored([[19, 23], [19, -23]], across: y), d: 3.4, countersink_d: 6.4)
+  nose_holes = hole(plate.bottom, at: [[10, -36], [-10, -36]], d: 3.4, countersink_d: 6.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screws = axis(screw_holes, at: plate.bottom)
+  frame nose_screws = axis(nose_holes, at: plate.bottom)
+  frame print_bed = place(plate.top, at: [0, 0])
+}

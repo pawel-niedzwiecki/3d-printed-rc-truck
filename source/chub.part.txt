@@ -1,0 +1,54 @@
+partdown 2
+part "Piasta C" {
+  material "PLA"
+  color "#aeb6bf"
+  made by print(walls: 8, infill: 100)
+  or made by print(walls: 8, infill: 100), material "PETG"
+  or made by print(walls: 8, infill: 100), material "PA12-CF" (density: 0.00106 g/mm3)
+  param caster: angle = 8 in 0..12 "Pochylenie osi skrętu"
+  let s = sin(caster)
+  let c = cos(caster)
+  frame king = place(origin: [104, 0, 57.5], z: [0, s, c], x: [1, 0, 0])
+  // The back web joins the upper and lower steering pivots.
+  sketch web_plan on king { web = rect(9.4, 25, center: [-13.7, 0], corner: 1) }
+  web = extrude(web_plan, 41, from: -20.5)
+  // This side is trimmed to turn freely between the arm's forks.
+  sketch notch_plan on king { notch = rect(18, 8, center: [-12.75, -14.3]) }
+  notch = cut(notch_plan, depth: 12, from: 10.5)
+  sketch lug_plan on king { lug = polygon([[-16, -5.5], [3, -5.5], [7, -3], [7, 5], [3, 9.5], [-16, 9.5]], corner: 1) }
+  lower_lug = extrude(lug_plan, 6, from: -20.5)
+  sketch top_plan on king { lug = polygon([[-16, -8], [3, -8], [7, -4], [7, 4], [3, 8], [-4, 12.5], [-12.8, 12.5], [-12.8, 3.5], [-16, 3.5]], corner: 1) }
+  upper_lug = extrude(top_plan, 6, from: 14.5)
+  // Two ears hold the upper link's bolt from both sides.
+  sketch link_ears on xz { ear = circle(d: 8.4, center: [95, 81.3]) + rect(8.4, 7.3, center: [95, 77.65]) }
+  low_ear = extrude(link_ears, 3.5, from: -4.8)
+  high_ear = extrude(link_ears, 3.5, from: -14.7)
+  // The hinge barrel turns between the arm's forks.
+  sketch barrel_side on xz { barrel = circle(d: 9.6, center: [92, 40.5]) }
+  barrel = extrude(barrel_side, 25.4, both: true)
+  // The upper link tilts into this corner at full travel.
+  sketch link_gap on king { corner = rect(6, 12, center: [-15.9, 6]) }
+  link_gap_cut = cut(link_gap, depth: 6.5, from: -21)
+  sketch link_slot on xz { slot = rect(16, 14, center: [92, 83.5]) }
+  // The locknut needs a flat place beside the ear.
+  sketch nut_flat on xz { flat = rect(8.4, 6, center: [95, 80.8]) }
+  nut_flat_cut = cut(nut_flat, depth: 5.3, from: -4)
+  link_slot_cut = cut(link_slot, depth: 6.4, from: 4.8)
+  // The knuckle swings in this gap.
+  sketch gap_plan on king { gap = rect(17.7, 32, center: [-0.75, 0]) }
+  gap = cut(gap_plan, depth: 29, from: -14.5)
+  frame hinge_way = place(origin: [92, -14, 40.5], z: [0, -1, 0], x: [1, 0, 0])
+  hinge_pin = hole(hinge_way, at: [0, 0], d: 3.2)
+  // The half shaft passes through here.
+  sketch shaft_plan on yz(80) { window = slot(from: [0, 52.7], to: [0, 62.3], width: 7.8) }
+  shaft_window = cut(shaft_plan)
+  king_pins = hole(king, at: [0, 0], d: 4.1)
+  frame link_nut = place(origin: [95, 1.3, 81.3], z: [0, -1, 0], x: [1, 0, 0])
+  frame link_head = place(origin: [95, 14.7, 81.3], z: [0, 1, 0], x: [1, 0, 0])
+  link_bolt = hole(link_head, at: [0, 0], d: 3.1, depth: 13.6)
+  frame king_top = place(origin: [104, 20.5 * s, 57.5 + 20.5 * c], z: [0, s, c], x: [1, 0, 0])
+  frame king_low = place(origin: [104, -20.5 * s, 57.5 - 20.5 * c], z: [0, -s, -c], x: [1, 0, 0])
+  frame hinge = place(origin: [92, 0, 40.5], z: [0, 1, 0], x: [1, 0, 0])
+  frame link = place(origin: [95, 8, 81.3], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(web.side(web.top), at: [0, 0])
+}

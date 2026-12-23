@@ -1,0 +1,16 @@
+partdown 2
+part "Zębnik stożkowy 13T" {
+  bought
+  designation "HSP 02030, zębnik stożkowy 13T z wałkiem 5 mm"
+  mass 14 g
+  color "#c3c7cc"
+  // rough: the shaft length is a guess to measure.
+  sketch outer_teeth on xz(-17.67) { teeth = gear(13, module: 0.93, cone: 18.9 deg, backlash: 0.2) }
+  sketch inner_teeth on xz(-13.02) { teeth = gear(13, module: 0.6854, cone: 18.9 deg, backlash: 0.074) }
+  teeth = loft([outer_teeth, inner_teeth])
+  sketch shaft_plan on xz(-17) { shaft = circle(d: 5) }
+  shaft = extrude(shaft_plan, 38, down: true)
+  sketch collar_plan on xz(-17.5) { collar = circle(d: 8) }
+  collar = extrude(collar_plan, 6.1, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

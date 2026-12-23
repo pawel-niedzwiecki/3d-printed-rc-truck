@@ -1,0 +1,16 @@
+partdown 2
+part "Wał środkowy ze sprzęgłami" {
+  bought
+  designation "Wał stalowy 5 mm, 176 mm, z dwoma sprzęgłami 5 mm (do dopasowania)"
+  material "1018 steel"
+  color "#c3c7cc"
+  sketch rod_plan on xz { rod = circle(d: 5) }
+  rod = extrude(rod_plan, 176, both: true)
+  sketch cup_plan on xz(-84) { cup = circle(d: 11) }
+  rear_cup = extrude(cup_plan, 13, down: true)
+  sketch cup_plan_front on xz(84) { cup = circle(d: 11) }
+  front_cup = extrude(cup_plan_front, 13)
+  rear_bore = hole(rear_cup.back, at: [0, 0], d: 5.02, depth: 8.9)
+  front_bore = hole(front_cup.front, at: [0, 0], d: 5.02, depth: 8.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

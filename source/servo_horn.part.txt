@@ -1,0 +1,16 @@
+partdown 2
+part "Orczyk sprężysty 25T (servo saver)" {
+  bought
+  designation "Orczyk sprężysty (servo saver) 25T do serwa 15 kg cm, ramię 20 mm, otwór M3, maks. śr. 22 mm"
+  mass 9 g
+  color "#5b8fd0"
+  // rough: the 25T spline is plain and the spring is drawn as a solid drum.
+  sketch plan on xy { horn = slot(from: [0, 0], to: [0, -20], width: 13, end_width: 7.5) - circle(d: 3.1) - circle(d: 3.1, center: [0, -20]) }
+  horn = extrude(plan, 4)
+  sketch drum_plan on xy(4) { drum = circle(d: 21) - circle(d: 6) }
+  drum = extrude(drum_plan, 6)
+  sketch coil_plan on xz { coils = rect(1, 1, center: [10.5, 5.6]) + rect(1, 1, center: [10.5, 7.4]) }
+  coils = cut(coil_plan, axis: y)
+  spline = hole(horn.bottom, at: [0, 0], d: 5.92, depth: 2.8)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

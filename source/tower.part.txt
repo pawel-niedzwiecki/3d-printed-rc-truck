@@ -1,0 +1,32 @@
+partdown 2
+part "Wieża amortyzatorów" {
+  material "PLA"
+  color "#ff6a1a"
+  made by print(walls: 8, infill: 100)
+  or made by print(walls: 8, infill: 100), material "PETG"
+  or made by print(walls: 8, infill: 100), material "PA12-CF" (density: 0.00106 g/mm3)
+  param thick: length = 7 in 5..9 "Grubość wieży"
+  // Shock loads run down two broad legs into the gearbox.
+  sketch face on xz(37) {
+    sheet = polygon([[34, 44], [34, 58], [27, 68], [27, 92], [46, 126], [46, 143], [39, 150], [-39, 150], [-46, 143], [-46, 126], [-27, 92], [-27, 68], [-34, 58], [-34, 44]], corner: 3)
+    window = polygon([[-7, 104], [7, 104], [15, 122], [11, 133], [-11, 133], [-15, 122]], corner: 3)
+    outline = sheet - window
+  }
+  sheet = extrude(face, thick)
+  // Ribs and bosses stop the tower from twisting under the shocks.
+  sketch rib_plan on xz(44) {
+    right_rib = stroke([[23, 72], [23, 93], [41.5, 128], [41.5, 141]], width: 8) + slot(from: [28.5, 142], to: [38, 142], width: 12)
+    left_rib = stroke([[-23, 72], [-23, 93], [-41.5, 128], [-41.5, 141]], width: 8) + slot(from: [-28.5, 142], to: [-38, 142], width: 12)
+  }
+  ribs = extrude(rib_plan, 5)
+  // Three upper holes set how upright and how stiff the shocks work.
+  shock_holes = hole(ribs.front, at: mirrored([[34, 142], [39, 136], [28.5, 142]], across: y), d: 3.1)
+  gearbox_screws = hole(sheet.front, at: mirrored([[12, 54], [12, 82]], across: y), d: 3.4)
+  pin_covers = hole(sheet.front, at: mirrored([[29, 50]], across: y), d: 2)
+  post_screws = hole(sheet.front, at: [[0, 141], [0, 90]], d: 3.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screws = axis(gearbox_screws, at: sheet.front)
+  frame shock_r = place(origin: [34, -28, 142], z: [0, 1, 0], x: [1, 0, 0])
+  frame shock_l = place(origin: [-34, -28, 142], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(sheet.back, at: [0, 0])
+}

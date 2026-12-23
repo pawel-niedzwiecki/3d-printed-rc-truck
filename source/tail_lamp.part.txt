@@ -1,0 +1,21 @@
+partdown 2
+part "Obudowa lampy tylnej" {
+  material "PLA"
+  color "#5a6068"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  sketch outer on xz(-206) { box = rect(8.8, 51, center: [86.1, 146]) }
+  box = extrude(outer, 14.7, down: true)
+  // Four chambers: tail and brake, brake, indicator, reversing light.
+  sketch rooms_plan on box.back { rooms = repeat(rect(6.4, 11), at: [[-86.1, 164], [-86.1, 152], [-86.1, 140], [-86.1, 128]]) }
+  rooms = cut(rooms_plan, depth: 13)
+  sketch lens_plan on box.back { seat = rect(7.6, 49, center: [-86.1, 146]) }
+  lens_seat = cut(lens_plan, depth: 1.9)
+  led_holes = hole(box.front, at: [[86.1, 164], [86.1, 152], [86.1, 140], [86.1, 128]], d: 5.1)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame reds = axis(led_holes[0], at: box.front)
+  frame red_low = axis(led_holes[1], at: box.front)
+  frame amber = axis(led_holes[2], at: box.front)
+  frame white = axis(led_holes[3], at: box.front)
+  frame print_bed = place(box.front, at: [0, 0])
+}

@@ -1,0 +1,68 @@
+partdown 2
+part "Karoseria pickupa (połowa)" {
+  material "PLA"
+  color "#dfe3e6"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "ASA" (density: 0.00107 g/mm3)
+  param half: count = 0 in 0..1 "0 tył, 1 przód"
+  param wall: length = 1.2 in 0.8..2.4 "Grubość ścianki"
+  // The side view: bonnet, cab and open bed.
+  sketch side on yz { profile = polygon([[-228, 157], [-228, 126], [-214, 100], [-80, 88], [80, 88], [206, 98], [222, 112], [222, 184], [60, 184], [54, 234], [-20, 234], [-80, 179]]) }
+  main = extrude(side, 192, both: true)
+  // From above, the nose corners are cut back.
+  sketch above on xy { shape = polygon([[-82, -228], [82, -228], [96, -196], [96, 222], [-96, 222], [-96, -196]]) }
+  corners = cut(above, outside: true)
+  // The shoulders and the cab lean inward to keep weight low.
+  sketch lean on xz { sides = polygon([[96.2, 149], [90, 184], [76, 234], [76, 250], [130, 250], [130, 149]]) + polygon([[-96.2, 149], [-90, 184], [-76, 234], [-76, 250], [-130, 250], [-130, 149]]) }
+  leaning = cut(lean)
+  // A raised centre stiffens the bonnet.
+  sketch bulge_side on yz { bulge = polygon([[-186, 160], [-172, 171], [-70, 186.2], [-70, 178]]) }
+  bulge = extrude(bulge_side, 76, both: true)
+  sketch bed_plan on xy(184) { bed = rect(160, 142, center: [0, 141], corner: 3) }
+  bed = cut(bed_plan, depth: 30)
+  hollow = shell(open: main.side(profile.edge[2]) + main.side(profile.edge[3]) + main.side(profile.edge[4]), wall: wall)
+  // A flange inside the joint takes the screws between both halves.
+  sketch flange_ring on xz {
+    outer = polygon([[-95.4, 90], [95.4, 90], [95.4, 149], [89.4, 184], [75.5, 233.4], [-75.5, 233.4], [-89.4, 184], [-95.4, 149]])
+    inner = polygon([[-86, 80], [86, 80], [86, 148], [80, 181], [68, 224.5], [-68, 224.5], [-80, 181], [-86, 148]])
+    ring = outer - inner
+  }
+  flange = extrude(flange_ring, 7, both: true)
+  // Angular arches leave room for full steering and full travel.
+  sketch arch_plan on yz { arches = repeat(polygon([[-74, 70], [-70, 112], [-46, 151.5], [46, 151.5], [70, 112], [74, 70]]), at: [[-145, 0], [145, 0]]) }
+  arches = cut(arch_plan)
+  frame screen = place(origin: [0, -50, 206.5], z: [0, -0.6757, 0.7371], x: [1, 0, 0])
+  sketch screen_plan on screen { glass = polygon([[-79, -30], [79, -30], [67, 34], [-67, 34]], corner: 4) }
+  windscreen = cut(screen_plan, depth: 2.5, from: -2)
+  frame right_side = place(origin: [83, 0, 209], z: [0.963, 0, 0.2696], x: [0, 1, 0])
+  sketch side_glass_plan on right_side { front_glass = polygon([[-60, -18], [-6, -18], [-6, 18], [-26, 18]], corner: 3)
+    rear_glass = polygon([[0, -18], [46, -18], [43, 18], [0, 18]], corner: 3) }
+  side_glass = cut(side_glass_plan, depth: 0.5)
+  left_glass = mirror(side_glass, across: yz)
+  // Hot air from motor and controller leaves through the cab's back.
+  sketch back_vents on xz(-57) { slots = repeat(rect(110, 4, corner: 1.5), at: [[0, 200], [0, 208], [0, 216]]) }
+  cab_vents = cut(back_vents, depth: 12, from: -8)
+  sketch hood_vents on xy(200) { slots = repeat(polygon([[-9, -2], [9, 2], [9, 5], [-9, 1]]), at: [[56, -120], [56, -110], [56, -100]]) + repeat(polygon([[-9, 2], [9, -2], [9, 1], [-9, 5]]), at: [[-56, -120], [-56, -110], [-56, -100]]) }
+  bonnet_vents = cut(hood_vents, depth: 60)
+  // The nose breathes between two recessed headlamps.
+  sketch nose_plan on xz(228) {
+    lamps = rect(34, 16, center: [62, 140], corner: 1.5) + rect(34, 16, center: [-62, 140], corner: 1.5)
+    intake = repeat(polygon([[-34, -2.2], [34, -2.2], [31, 2.2], [-31, 2.2]]), at: [[0, 132], [0, 140], [0, 148]])
+  }
+  nose_openings = cut(nose_plan, depth: 8)
+  sketch tail_plan on xz(-222) { lamps = repeat(rect(6.4, 22.4, corner: 1), at: [[86.2, 158], [-86.2, 158]]) + repeat(rect(6.4, 22.4, corner: 1), at: [[86.2, 134], [-86.2, 134]]) }
+  tail_openings = cut(tail_plan, depth: 8, from: -4)
+  // The roof lamp's wires come in here.
+  sketch wire_plan on xy(240) { wire = circle(d: 4, center: [50, -9]) }
+  wire_hole = cut(wire_plan, depth: 10)
+  sketch peg_plan on xy(200) { pegs = repeat(rect(8, 9, corner: 1), at: [[18, -192.7], [-18, -192.7], [18, 192.7], [-18, 192.7]]) }
+  peg_holes = cut(peg_plan, depth: 80)
+  sketch joint_plan on xz(3.5) { screws = repeat(circle(d: 3.4), at: [[90.6, 105], [90.6, 135], [80, 203], [40, 229], [-40, 229], [-80, 203], [-90.6, 135], [-90.6, 105]]) }
+  joint_screws = cut(joint_plan, depth: 7)
+  color windscreen.floor "#4b545e"
+  seam = split(by: xz, half: half)
+  color side_glass.floor "#4b545e"
+  color left_glass.side_glass.floor "#4b545e"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 150], z: [0, [-1, 1][half], 0])
+}

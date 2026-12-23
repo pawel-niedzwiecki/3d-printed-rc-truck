@@ -1,0 +1,21 @@
+partdown 2
+part "Słupki karoserii" {
+  material "PLA"
+  color "#666e78"
+  made by print(walls: 6, infill: 60)
+  or made by print(walls: 6, infill: 60), material "PETG"
+  param rest: length = 160 in 140..190 "Wysokość oparcia karoserii"
+  // Printed flat, both posts keep their layers along their length.
+  sketch face on xz(44.2) {
+    stem = rect(13, 66, center: [0, 118], corner: 2)
+    cross = polygon([[-22.5, rest - 22], [-15, rest - 30], [15, rest - 30], [22.5, rest - 22], [22.5, rest], [13.5, rest], [13.5, rest - 12], [-13.5, rest - 12], [-13.5, rest], [-22.5, rest]], corner: 1)
+    pegs = rect(6, 34, center: [18, rest]) + rect(6, 34, center: [-18, rest])
+    outline = stem + cross + pegs
+  }
+  frame_plate = extrude(face, 7)
+  tower_screws = hole(frame_plate.front, at: [[0, 141], [0, 90]], d: 3.4)
+  // Body clips pass through one of these holes.
+  clip_holes = hole(frame_plate.front, at: [[18, rest + 4.3], [18, rest + 9.3], [18, rest + 14], [-18, rest + 4.3], [-18, rest + 9.3], [-18, rest + 14]], d: 2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(frame_plate.front, at: [0, 0])
+}

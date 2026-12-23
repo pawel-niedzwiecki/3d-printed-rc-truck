@@ -1,0 +1,19 @@
+partdown 2
+part "Listwa świetlna na dachu" {
+  material "PLA"
+  color "#5a6068"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA" (density: 0.00107 g/mm3)
+  // An opaque body with a channel for a 10 mm LED strip.
+  sketch side on yz { body = polygon([[-20, 237], [-20, 251], [-6, 251], [-3, 246], [-3, 237]]) + polygon([[-17, 233.9], [-5, 233.9], [-5, 238], [-17, 238]]) }
+  body = extrude(side, 128, both: true)
+  sketch gap_plan on xz(30) { gap = rect(70, 3, center: [0, 235.4]) }
+  roof_gap = cut(gap_plan, depth: 40)
+  sketch channel_plan on xz(20) { channel = rect(122, 11, center: [0, 244]) }
+  channel = cut(channel_plan, depth: 9)
+  // The wires leave down through the right foot.
+  sketch wire_plan on xy(233.9) { wire = rect(5, 6, center: [50, -9]) }
+  wire_way = cut(wire_plan, depth: 7, from: -7)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.back, at: [0, 0])
+}

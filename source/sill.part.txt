@@ -1,0 +1,16 @@
+partdown 2
+part "Próg usztywniający" {
+  material "PLA"
+  color "#ff6a1a"
+  made by print(walls: 5, infill: 40)
+  or made by print(walls: 5, infill: 40), material "PETG"
+  or made by print(walls: 5, infill: 40), material "PA12-CF" (density: 0.00106 g/mm3)
+  // A deep beam bridges the joint between the chassis halves.
+  sketch side on yz(60) { outline = polygon([[-84, 44], [84, 44], [80, 62], [-80, 62]], corner: 1.5) }
+  beam = extrude(side, 8)
+  screw_holes = hole(beam.bottom, at: [[64, -74], [64, -44], [64, -14], [64, 14], [64, 44], [64, 74]], d: 3.4)
+  // Inserts go in from the top, opposite the screws.
+  insert_holes = hole(beam.top, at: [[64, -74], [64, -44], [64, -14], [64, 14], [64, 44], [64, 74]], d: 4, depth: 10)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(beam.right, at: [0, 0])
+}

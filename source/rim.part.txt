@@ -1,0 +1,13 @@
+partdown 2
+part "Felga 2,8 cala" {
+  bought
+  designation "Komplet 4 kół 2,8 cala, 12 mm, opona wzmacniana (belted), ok. 115 x 60 mm"
+  mass 45 g
+  color "#e9ecef"
+  sketch half on xy { half = polygon([[-30, 33], [-30, 37.5], [-27.5, 37.5], [-27.5, 35.5], [27.5, 35.5], [27.5, 37.5], [30, 37.5], [30, 33.5], [4, 33.5], [-1.5, 30], [-1.5, 7.5], [-2, 7.5], [-2, 4.1], [-7, 4.1], [-7, 9], [-5.5, 10], [-5.5, 33]]) }
+  barrel = revolve(half, axis: x)
+  // Six openings leave split spokes.
+  sketch window_plan on yz(20) { gaps = spin(polygon([[13, -2.2], [28, -7.8], [30, 0], [28, 7.8], [13, 2.2]], corner: 1.5), count: 6) }
+  gaps = cut(window_plan, depth: 40)
+  frame seat = place(origin: [-22, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

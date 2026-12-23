@@ -1,0 +1,12 @@
+partdown 2
+part "Zębatka silnika 23T" {
+  bought
+  designation "Zębnik stalowy 23T, moduł 0,8 (32P), otwór 5 mm"
+  material "1018 steel"
+  color "#b9a26a"
+  sketch plan on xz { teeth = gear(23, module: 0.8, backlash: 0.1) - circle(d: 5.05) }
+  teeth = extrude(plan, 8, down: true)
+  sketch hub_plan on xz { hub = circle(d: 12) - circle(d: 5.05) }
+  hub = extrude(hub_plan, 12, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

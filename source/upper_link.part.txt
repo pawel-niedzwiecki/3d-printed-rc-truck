@@ -1,0 +1,15 @@
+partdown 2
+part "Górny drążek regulowany" {
+  bought
+  param length: length = 59.16 in 40..90 "Między środkami kul"
+  designation "Drążek M3 z lewym i prawym gwintem i przegubami z kulą przelotową M3, ok. {length} mm"
+  mass 6 g
+  color "#c3c7cc"
+  sketch half on xy { half = polygon([[4, 0], [4, 2.8], [15, 2.8], [15, 1.5], [length - 15, 1.5], [length - 15, 2.8], [length - 4, 2.8], [length - 4, 0]]) }
+  rod = revolve(half, axis: x)
+  // The bolts go through both balls, square to the car's side.
+  sketch eye_plan on xz(-3) { eyes = circle(d: 9.4) + circle(d: 9.4, center: [length, 0]) + rect(3, 5, center: [4.5, 0]) + rect(3, 5, center: [length - 4.5, 0]) - circle(d: 3.05) - circle(d: 3.05, center: [length, 0]) }
+  eyes = extrude(eye_plan, 6)
+  frame a = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame b = place(origin: [length, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

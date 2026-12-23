@@ -1,0 +1,10 @@
+partdown 2
+part "Odbiornik ELRS PWM" {
+  bought
+  designation "Odbiornik ELRS PWM, min. 5 kanałów, w szczelnym pudełku"
+  mass 12 g
+  color "#3f9a5b"
+  sketch plan on xy(44) { box = rect(34, 17, center: [-43, 83.5], corner: 2) }
+  box = extrude(plan, 14)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

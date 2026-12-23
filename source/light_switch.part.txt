@@ -1,0 +1,17 @@
+partdown 2
+part "Wyłącznik świateł" {
+  bought
+  designation "Mini przełącznik kołyskowy KCD11, 2 piny, otwór 13,5 x 9 mm, min. 3 A przy 12 V"
+  mass 3 g
+  color "#b4313a"
+  // rough: check the opening against the switch that you buy.
+  sketch bezel_plan on xy { bezel = rect(10.4, 15, corner: 0.8) }
+  bezel = extrude(bezel_plan, 1.8)
+  sketch body_plan on xy { body = rect(8.6, 13.2) }
+  body = extrude(body_plan, 11, down: true)
+  sketch pin_plan on xy(-11) { pins = rect(3, 0.8, center: [0, 3.5]) + rect(3, 0.8, center: [0, -3.5]) }
+  pins = extrude(pin_plan, 6, down: true)
+  sketch rocker_side on yz { rocker = polygon([[-5.6, 1], [5.6, 1], [5.4, 4.2], [0, 2.4], [-5.4, 2.6]]) }
+  rocker = extrude(rocker_side, 7, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

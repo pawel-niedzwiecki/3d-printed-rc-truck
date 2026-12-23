@@ -1,0 +1,11 @@
+partdown 2
+part "Klosz listwy" {
+  material "PETG"
+  color "#f4fbff"
+  made by print(walls: 2, infill: 100)
+  // Clear PETG; it sits 1 mm behind the front edge.
+  sketch face on xz(17) { lens = rect(121.6, 10.6, center: [0, 244], corner: 0.5) }
+  lens = extrude(face, 2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(lens.front, at: [0, 0])
+}

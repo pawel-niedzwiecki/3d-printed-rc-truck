@@ -1,0 +1,21 @@
+partdown 2
+part "Tylna belka zbieżności" {
+  material "PLA"
+  color "#ff6a1a"
+  made by print(walls: 8, infill: 100)
+  or made by print(walls: 8, infill: 100), material "PETG"
+  // It holds the rear wheels straight, where the front has steering.
+  sketch plan on xy(76.5) { outline = polygon([[-28, 30], [28, 30], [35.5, 20.5], [43.5, 20.5], [43.5, 27], [36, 43], [-36, 43], [-43.5, 27], [-43.5, 20.5], [-35.5, 20.5]], corner: 1.5) }
+  bar = extrude(plan, 6.5)
+  sketch foot_plan on xy(73) { foot = rect(28, 12.5, center: [0, 36.5]) }
+  foot = extrude(foot_plan, 4)
+  screw_holes = hole(foot.bottom, at: [[10, -36], [-10, -36]], d: 3.4)
+  // Locknuts sit in these pockets.
+  sketch nut_plan on bar.top { nuts = ngon(6, across: 5.7, center: [10, 36]) + ngon(6, across: 5.7, center: [-10, 36]) }
+  nut_pockets = cut(nut_plan, depth: 2.5)
+  stud_holes = hole(bar.bottom, at: [[40, -24], [-40, -24]], d: 3.1)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame ball_r = place(origin: [40, 24, 71], z: [0.006875, 0, 1], x: [64, -1.97, -0.44])
+  frame ball_l = place(origin: [-40, 24, 71], z: [-0.006875, 0, 1], x: [-64, -1.97, -0.44])
+  frame print_bed = place(bar.top, at: [0, 0])
+}

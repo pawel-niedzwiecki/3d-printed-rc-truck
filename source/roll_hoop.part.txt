@@ -1,0 +1,12 @@
+partdown 2
+part "Pałąk za kabiną" {
+  material "PLA"
+  color "#ff6a1a"
+  made by print(walls: 5, infill: 40)
+  or made by print(walls: 5, infill: 40), material "PETG"
+  // The hoop takes the first knock when the truck lands on its roof.
+  sketch face on xz(-72) { hoop = stroke([[-70, 154], [-70, 228], [-56, 242], [56, 242], [70, 228], [70, 154]], width: 8) + stroke([[-70, 194], [70, 194]], width: 6) }
+  hoop = extrude(face, 8, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(hoop.front, at: [0, 0])
+}

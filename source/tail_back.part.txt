@@ -1,0 +1,13 @@
+partdown 2
+part "Osłona tyłu lampy tylnej" {
+  material "PLA"
+  color "#5a6068"
+  made by print(walls: 3, infill: 100)
+  sketch outer on xz(-199) { box = rect(8.8, 51, center: [86.1, 146]) }
+  box = extrude(outer, 7, down: true)
+  sketch room_plan on box.back { rooms = repeat(rect(6.4, 10.5), at: [[-86.1, 164], [-86.1, 152], [-86.1, 140], [-86.1, 128]]) }
+  rooms = cut(room_plan, depth: 5.4)
+  wire_holes = hole(box.front, at: [[86.1, 160.5], [86.1, 148.5], [86.1, 136.5], [86.1, 124.5]], d: 2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(box.front, at: [0, 0])
+}

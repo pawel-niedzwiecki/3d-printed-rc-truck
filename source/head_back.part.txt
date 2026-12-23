@@ -1,0 +1,14 @@
+partdown 2
+part "Osłona tyłu reflektora" {
+  material "PLA"
+  color "#5a6068"
+  made by print(walls: 4, infill: 100)
+  // Dark walls keep stray light out of the wheel arch.
+  sketch outer on xz(203) { box = rect(39, 21, center: [62, 140], corner: 1) }
+  box = extrude(outer, 7)
+  sketch room_plan on box.front { rooms = rect(26, 17, center: [57, 140]) + rect(8, 17, center: [75.6, 140]) }
+  rooms = cut(room_plan, depth: 5.4)
+  wire_holes = hole(box.back, at: [[-57, 133.5], [-75.6, 133.5]], d: 2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(box.back, at: [0, 0])
+}

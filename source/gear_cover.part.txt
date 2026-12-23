@@ -1,0 +1,40 @@
+partdown 2
+part "Osłona zębatek" {
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#ff6a1a"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PA12-CF" (density: 0.00106 g/mm3)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  // The shell wraps both gears; its rear wall stands behind them.
+  sketch shell_plan on xz(-69.2) {
+    outline = circle(d: 50, center: [0, 66]) + rect(46.3, 22, center: [-1.65, 55.1]) + circle(d: 28.4, center: [29.2, 66]) + rect(28.4, 9, center: [29.2, 61.2]) + rect(20, 14, center: [16, 74])
+  }
+  shell = extrude(shell_plan, 17.4, down: true)
+  // Bosses for the two screws that come through the motor mount.
+  sketch boss_plan on xz(-69.2) {
+    left_boss = circle(d: 9, center: [16, 86.5])
+    right_boss = circle(d: 8, center: [43.8, 81.6]) + stroke([[29.2, 66], [43.8, 81.6]], width: 8)
+    outline = left_boss + right_boss
+  }
+  bosses = extrude(boss_plan, 17.4, down: true)
+  // Room for the big gear, the small gear and the motor shaft.
+  sketch room_plan on xz(-69) {
+    room = circle(d: 44.6, center: [0, 66]) + rect(44.6, 24, center: [0, 54]) + circle(d: 23.4, center: [29.2, 66]) + rect(23.4, 17, center: [29.2, 57.5]) + rect(14, 10, center: [16, 66])
+  }
+  room = cut(room_plan, depth: 15.4)
+  // This wall stands between the big gear and the battery.
+  sketch guard_plan on xz(-68.2) { guard = polygon([[-24.8, 61], [-24.8, 66], [-24.2, 71.5], [-19.5, 81.6], [-9.4, 88.95], [-9.4, 61]]) }
+  guard = extrude(guard_plan, 2, down: true)
+  // The rear wall slides down over the shaft coupling.
+  sketch slot_plan on xz(-84) { slot = circle(d: 13.4, center: [0, 66]) + rect(13.4, 26, center: [0, 53]) }
+  // The battery stop of the chassis reaches in here.
+  sketch stop_plan on xz(-69) { notch = rect(17, 17, center: [-17.4, 52]) }
+  stop_notch = cut(stop_plan, depth: 1.5)
+  shaft_slot = cut(slot_plan, depth: 4)
+  floor_gap = cut(below: xy(44.3))
+  screw_holes = hole(bosses.back, at: [[-16, 86.5], [-43.8, 81.6]], d: 3.4)
+  // Inserts go in from the rear, opposite the screws.
+  inserts = hole(bosses.back, at: [[-16, 86.5], [-43.8, 81.6]], d: 4, depth: 6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(shell.back, at: [0, 0])
+}

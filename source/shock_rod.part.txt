@@ -1,0 +1,14 @@
+partdown 2
+part "Amortyzator olejowy, trzpień" {
+  bought
+  designation ""
+  mass 8 g
+  color "#d5d9dd"
+  sketch eye_side on xz { eye = circle(d: 8.5) }
+  eye = extrude(eye_side, 6, both: true)
+  sketch half on xz { half = polygon([[0, 3], [3.5, 4], [3.5, 8], [8.6, 8], [8.6, 10.5], [3, 10.5], [3, 13], [1.5, 13], [1.5, 38], [0, 38]]) }
+  rod = revolve(half, axis: y)
+  bolt_way = hole(eye.front, at: [0, 0], d: 3)
+  frame eye_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Śruba zawiasu M3 z gładkim trzpieniem" {
+  bought
+  param length: length = 40 in 35..45 "Długość"
+  designation "ISO 4762 M3 x {length}, częściowo gwintowana, 12.9"
+  material "4140 steel" (density: 0.00785 g/mm3)
+  color "#5e646b"
+  sketch half on xz { half = polygon([[0, 3], [2.5, 3], [2.75, 2.7], [2.75, 0], [1.5, 0], [1.5, -length], [0, -length]]) }
+  screw = revolve(half, axis: y)
+  frame head_face = place(origin: [0, 0, 3], z: [0, 0, 1])
+  socket = hole(head_face, at: [0, 0], d: 2.8, depth: 1.5)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

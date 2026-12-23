@@ -1,0 +1,18 @@
+partdown 2
+part "Obudowa reflektora z kierunkowskazem" {
+  material "PLA"
+  color "#5a6068"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  sketch outer on xz(210) { box = rect(39, 21, center: [62, 140], corner: 1) }
+  box = extrude(outer, 16.7)
+  // A wall between the chambers keeps the amber light apart.
+  sketch rooms_plan on box.front { rooms = polygon([[44.2, 131.2], [70, 131.2], [70, 148.8], [44.2, 148.8]]) + polygon([[71.4, 131.2], [79.8, 131.2], [79.8, 148.8], [71.4, 148.8]]) }
+  rooms = cut(rooms_plan, depth: 15)
+  sketch lens_plan on box.front { seat = rect(35.8, 17.8, center: [62, 140]) }
+  lens_seat = cut(lens_plan, depth: 1.9)
+  led_holes = hole(box.back, at: [[-50.5, 140], [-63.5, 140], [-75.6, 140]], d: 5.1)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame leds = axis(led_holes, at: box.back)
+  frame print_bed = place(box.back, at: [0, 0])
+}

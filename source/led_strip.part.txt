@@ -1,0 +1,10 @@
+partdown 2
+part "Pasek LED 5 V biały" {
+  bought
+  designation "Pasek LED COB 5 V, biały zimny, 8-10 mm, odcinek 120 mm"
+  mass 3 g
+  color "#ffe9a8"
+  sketch face on xz(11.2) { strip = rect(120, 10, center: [0, 244]) }
+  strip = extrude(face, 1.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Pasek rzepowy" {
+  bought
+  designation "Pasek rzepowy 20 mm x 250 mm"
+  material "Nylon" (density: 0.0011 g/mm3)
+  color "#5a5f66"
+  sketch side on xz { band = polygon([[-59.4, 40.2], [-58, 40.2], [-58, 81.8], [-9.6, 81.8], [-9.6, 40.2], [-8.2, 40.2], [-8.2, 83], [-59.4, 83]]) }
+  band = extrude(side, 20, both: true)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

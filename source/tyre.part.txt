@@ -1,0 +1,17 @@
+partdown 2
+part "Opona terenowa 115 mm" {
+  bought
+  designation ""
+  mass 105 g
+  color "#4a4d52"
+  sketch half on xy { half = polygon([[-30, 37.6], [-31, 44], [-29, 52], [-24, 57.5], [24, 57.5], [29, 52], [31, 44], [30, 37.6]], corner: 1) }
+  ring = revolve(half, axis: x)
+  // Staggered lugs bite into loose ground.
+  sketch right_plan on yz(40) { gaps = spin(rect(9, 5.5, center: [57.5, 0]), count: 22) }
+  right_gaps = cut(right_plan, depth: 36)
+  sketch left_plan on yz(-40) { gaps = turn(spin(rect(9, 5.5, center: [57.5, 0]), count: 22), 8.18 deg) }
+  left_gaps = cut(left_plan, depth: 36, from: -36)
+  sketch middle on xy { ring = rect(5, 6, center: [0, 57.5]) }
+  middle_groove = cut(middle, axis: x)
+  frame seat = place(origin: [-22, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

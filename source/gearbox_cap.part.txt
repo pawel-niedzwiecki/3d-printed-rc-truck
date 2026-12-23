@@ -1,0 +1,49 @@
+partdown 2
+part "Pokrywa przekładni" {
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#666e78"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PA12-CF" (density: 0.00106 g/mm3)
+  or made by print(walls: 6, infill: 100), material "PLA", warning "PLA mięknie przy około 55-60 °C, a tu grzeje silnik lub przekładnia."
+  sketch side on yz { outline = polygon([[-37, 66], [28, 66], [28, 74], [15, 88.5], [-37, 88.5]], corner: 1) }
+  box = extrude(side, 46, both: true)
+  sketch nose_plan on xy(66) { nose = rect(28, 24, center: [0, 35]) }
+  nose = extrude(nose_plan, 7)
+  // Flat shoulders seat the inserts of the long clamping screws.
+  sketch shoulder_plan on xy(78) { cuts = repeat(rect(9, 11), at: mirrored([[19, 23]], across: both)) }
+  shoulders = cut(shoulder_plan, depth: 20, from: -20)
+  // Side brackets hold the upper links' bolts from both sides.
+  sketch link_plan on xz { brackets = polygon([[22, 66], [24, 66], [42, 76.9], [42, 85.6], [22, 88.5]]) + circle(d: 12, center: [36, 85.6]) + polygon([[-22, 66], [-24, 66], [-42, 76.9], [-42, 85.6], [-22, 88.5]]) + circle(d: 12, center: [-36, 85.6]) }
+  brackets = extrude(link_plan, 12.2, from: -17.2)
+  // This ear passes over the half shaft, so it is shallower.
+  sketch ear_plan on xz { ears = polygon([[22, 72.5], [24, 72.5], [42, 80], [42, 85.6], [22, 88.5]]) + circle(d: 12, center: [36, 85.6]) + polygon([[-22, 72.5], [-24, 72.5], [-42, 80], [-42, 85.6], [-22, 88.5]]) + circle(d: 12, center: [-36, 85.6]) }
+  shaft_side_ears = extrude(ear_plan, 6.3, from: -5.1)
+  sketch slot_plan on xz { slots = rect(16, 16, center: [38.6, 88.2]) + rect(16, 16, center: [-38.6, 88.2]) + rect(8, 6, center: [43, 80.5]) + rect(8, 6, center: [-43, 80.5]) }
+  link_slots = cut(slot_plan, depth: 6.4, from: 4.8)
+  // rough: fit both sizes to the bearing that suits your diff.
+  param seat_d: length = 15.1 in 12..20 "Gniazdo łożyska dyferencjału"
+  param seat_w: length = 4.2 in 3..6 "Szerokość łożyska dyferencjału"
+  // Room for the ring gear, the case and the two diff bearings.
+  sketch cavity_half on xy(66) { room = polygon([[-23, 0], [-23, 6.8], [-14 - seat_w, 6.8], [-14 - seat_w, seat_d / 2], [-14, seat_d / 2], [-14, 13.5], [-11.5, 13.5], [-11.5, 20.3], [11.5, 20.3], [11.5, 13.5], [14, 13.5], [14, seat_d / 2], [14 + seat_w, seat_d / 2], [14 + seat_w, 6.8], [23, 6.8], [23, 0]]) }
+  cavity = cut(cavity_half, axis: x)
+  // Room for the bevel pinion and its two bearings.
+  sketch nose_half on xy(66) { room = polygon([[0, 10], [7.6, 10], [7.6, 21], [4.2, 23.8], [5.05, 23.8], [5.05, 28], [4.2, 28], [4.2, 40.8], [5.05, 40.8], [5.05, 47], [0, 47]]) }
+  pinion_room = cut(nose_half, axis: y)
+  frame link_nut_r = place(origin: [36, -1.2, 85.6], z: [0, -1, 0], x: [1, 0, 0])
+  frame link_nut_l = place(origin: [-36, -1.2, 85.6], z: [0, -1, 0], x: [1, 0, 0])
+  frame link_head_r = place(origin: [36, 17.2, 85.6], z: [0, 1, 0], x: [1, 0, 0])
+  frame link_head_l = place(origin: [-36, 17.2, 85.6], z: [0, 1, 0], x: [1, 0, 0])
+  link_bolt_r = hole(link_head_r, at: [0, 0], d: 3.1, depth: 18.6)
+  link_bolt_l = hole(link_head_l, at: [0, 0], d: 3.1, depth: 18.6)
+  long_screws = hole(box.bottom, at: mirrored([[19, 23]], across: both), d: 3.4)
+  long_inserts = hole(shoulders.floor.near([19, 23, 78]), at: mirrored([[19, 23]], across: both), d: 4, depth: 5.5)
+  nose_screws = hole(nose.bottom, at: [[10, -36], [-10, -36]], d: 3.4)
+  nose_inserts = hole(nose.top, at: [[10, 36], [-10, 36]], d: 4, depth: 5.5)
+  tower_screws = hole(box.front, at: [[12, 82], [-12, 82]], d: 3.4, depth: 12)
+  sketch nut_plan on xy(85) { nuts = rect(5.7, 2.7, center: [12, -29.5]) + rect(5.7, 2.7, center: [-12, -29.5]) }
+  nut_slots = cut(nut_plan, depth: 19)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame link_r = place(origin: [36, 8, 85.6], z: [0, 1, 0], x: [1, 0, 0])
+  frame link_l = place(origin: [-36, 8, 85.6], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(box.bottom, at: [0, 0])
+}

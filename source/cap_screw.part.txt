@@ -1,0 +1,13 @@
+partdown 2
+part "Śruba M3 z łbem kulistym" {
+  bought
+  param length: length = 16 in 6..50 "Długość"
+  designation "ISO 7380 M3 x {length}, 10.9"
+  material "4140 steel" (density: 0.00785 g/mm3)
+  color "#5e646b"
+  sketch half on xz { half = polygon([[0, 1.7], [1.6, 1.6], [2.8, 0.6], [2.8, 0], [1.5, 0], [1.5, -length], [0, -length]]) }
+  screw = revolve(half, axis: y)
+  frame head_face = place(origin: [0, 0, 1.7], z: [0, 0, 1])
+  socket = hole(head_face, at: [0, 0], d: 2.1, depth: 1.1)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

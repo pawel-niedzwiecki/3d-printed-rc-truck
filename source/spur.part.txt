@@ -1,0 +1,12 @@
+partdown 2
+part "Zębatka główna 50T" {
+  bought
+  designation "Zębatka stalowa 50T, moduł 0,8 (32P), z piastą na wał 5 mm"
+  mass 38 g
+  color "#8f969e"
+  sketch plan on xz { teeth = gear(50, module: 0.8, backlash: 0.1) - circle(d: 5.02) - spin(circle(d: 7, center: [12, 0]), count: 6) }
+  teeth = extrude(plan, 6, down: true)
+  sketch hub_plan on xz(-6) { hub = circle(d: 13) - circle(d: 5.02) }
+  hub = extrude(hub_plan, 6, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

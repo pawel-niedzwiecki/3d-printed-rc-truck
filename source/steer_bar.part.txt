@@ -1,0 +1,19 @@
+partdown 2
+part "Belka skrętu" {
+  material "PLA"
+  color "#ff6a1a"
+  made by print(walls: 8, infill: 100)
+  or made by print(walls: 8, infill: 100), material "PETG"
+  or made by machine, material "6061-T6"
+  // One bar joins both levers and both tie rods.
+  sketch plan on xy(77.5) {
+    outline = polygon([[-24, -94.5], [24, -94.5], [36, -103], [43.5, -116], [43.5, -124.5], [36.5, -124.5], [30, -112], [21, -106], [-21, -106], [-30, -112], [-36.5, -124.5], [-43.5, -124.5], [-43.5, -116], [-36, -103]], corner: 1.5)
+    holes = circle(d: 3.1, center: [-23, -100]) + circle(d: 3.1, center: [23, -100]) + circle(d: 3.1, center: [40, -121]) + circle(d: 3.1, center: [-40, -121])
+    plate = outline - holes
+  }
+  plate = extrude(plan, 5)
+  frame left = place(origin: [-23, -100, 77.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame ball_r = place(origin: [40, -121, 71], z: [0.006875, 0, 1], x: [64, -1.97, -0.44])
+  frame ball_l = place(origin: [-40, -121, 71], z: [-0.006875, 0, 1], x: [-64, -1.97, -0.44])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

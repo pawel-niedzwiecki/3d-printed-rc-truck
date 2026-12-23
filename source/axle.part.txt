@@ -1,0 +1,16 @@
+partdown 2
+part "Oś koła z sześciokątem" {
+  bought
+  designation "HSP 02033, oś koła 5 mm z zabierakiem 12 mm i nakrętką M4"
+  material "1018 steel"
+  color "#d9b26a"
+  // rough: the cup is simplified and its length is a guess to measure.
+  sketch half on xy { half = polygon([[-2.5, 0], [-2.5, 4.95], [3.8, 4.95], [3.8, 3.2], [6, 3.2], [6, 2.48], [26, 2.48], [26, 0]]) }
+  axle = revolve(half, axis: x)
+  cup = hole(axle.left, at: [0, 0], d: 8.2, depth: 5.5)
+  sketch hex_plan on yz(10.5) { hex = ngon(6, across: 12) }
+  hex = extrude(hex_plan, 4.5)
+  sketch nut_plan on yz(20) { nut = ngon(6, across: 7) }
+  nut = extrude(nut_plan, 5)
+  frame spin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

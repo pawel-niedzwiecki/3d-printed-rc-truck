@@ -1,0 +1,16 @@
+partdown 2
+part "Poszerzenie nadkola" {
+  material "PLA"
+  color "#5a6068"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "TPU" (density: 0.00121 g/mm3)
+  // The flare keeps thrown stones off the lamps and the bonnet.
+  sketch band_side on yz(96) { band = stroke([[-73.5, 100], [-71.2, 112.4], [-46.8, 156], [46.8, 156], [71.2, 112.4], [73.5, 100]], width: 2.4) }
+  band = extrude(band_side, 31)
+  sketch lip_side on yz(124.6) { lip = polygon([[-79, 100], [-76, 114], [-50, 161], [50, 161], [76, 114], [79, 100], [72.6, 100], [70.2, 112], [46.2, 155], [-46.2, 155], [-70.2, 112], [-72.6, 100]]) }
+  lip = extrude(lip_side, 2.4)
+  sketch pad_side on yz(96) { pads = polygon([[-86, 102], [-73, 102], [-70, 116], [-84, 116]], corner: 1) + polygon([[86, 102], [73, 102], [70, 116], [84, 116]], corner: 1) - circle(d: 2.7, center: [-79.5, 109]) - circle(d: 2.7, center: [79.5, 109]) }
+  pads = extrude(pad_side, 2.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(lip.end, at: [0, 0])
+}

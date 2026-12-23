@@ -1,0 +1,11 @@
+partdown 2
+part "Akumulator LiPo 3S" {
+  bought
+  designation "LiPo 3S 5000 mAh, min. 50C, twarda obudowa, maks. 140 x 47 x 38 mm"
+  mass 390 g
+  color "#3f6fb5"
+  sketch plan on xy(44) { pack = rect(46.5, 139, center: [-33.6, -2], corner: 4) }
+  pack = extrude(plan, 37)
+  edges = fillet(edges(pack.top, pack.sides), 2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

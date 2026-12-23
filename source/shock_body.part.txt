@@ -1,0 +1,16 @@
+partdown 2
+part "Amortyzator olejowy, korpus" {
+  bought
+  designation "Amortyzator olejowy 110 mm między oczkami, korpus 12-13 mm, trzpień 3 mm, sprężyna ok. 1,5 N/mm"
+  mass 22 g
+  color "#ff6a1a"
+  // rough: the spring is drawn at its ride length and does not shorten.
+  sketch eye_side on xz { eye = circle(d: 8.5) }
+  eye = extrude(eye_side, 6, both: true)
+  sketch half on xz { half = polygon([[0, -3], [6.5, -5], [7.5, -8], [7.5, -14], [6.5, -14], [6.5, -17], [8.6, -17], [8.6, -20], [6.5, -20], [6.5, -54], [4, -57], [0, -57]]) }
+  can = revolve(half, axis: y)
+  spring = tube(along: helix(d: 15.2, pitch: 8.05, turns: 8, about: place(origin: [0, 0, -83.8], z: [0, 0, 1], x: [1, 0, 0])), d: 1.6)
+  bolt_way = hole(eye.front, at: [0, 0], d: 3)
+  frame eye_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Podpora silnika" {
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#666e78"
+  made by print(walls: 5, infill: 50)
+  or made by print(walls: 5, infill: 50), material "PA12-CF" (density: 0.00106 g/mm3)
+  // The saddle carries the motor's far end, so the mount doesn't bend.
+  sketch face on xz(-6) { block = polygon([[10.8, 44], [48, 44], [48, 57], [10.8, 57]], corner: 1)
+    outline = block - circle(d: 36.6, center: [29.2, 66]) }
+  saddle = extrude(face, 11, down: true)
+  tie_way = cut(along: [[0, 15, 45.5], [60, 15, 45.5]], d: 2.2)
+  screw_holes = hole(saddle.bottom, at: [[14.2, -11.5], [44.2, -11.5]], d: 3.4)
+  frame top_a = place(origin: [14.2, 11.5, 57], z: [0, 0, 1])
+  frame top_b = place(origin: [44.2, 11.5, 57], z: [0, 0, 1])
+  insert_a = hole(top_a, at: [0, 0], d: 4, depth: 6)
+  insert_b = hole(top_b, at: [0, 0], d: 4, depth: 6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(saddle.front, at: [0, 0])
+}

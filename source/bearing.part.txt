@@ -1,0 +1,15 @@
+partdown 2
+part "Łożysko" {
+  bought
+  param od: length = 10 in 5..30 "Średnica zewnętrzna"
+  param id: length = 5 in 2..20 "Średnica wewnętrzna"
+  param w: length = 4 in 2..10 "Szerokość"
+  designation "Łożysko {id} x {od} x {w} mm, uszczelnione 2RS"
+  material "304 stainless"
+  color "#d5d9dd"
+  sketch plan on xy { ring = circle(d: od) - circle(d: id + 0.02) }
+  ring = extrude(plan, w)
+  sketch groove_plan on ring.top { groove = circle(d: od - 1.6) - circle(d: id + 1.6) }
+  groove = cut(groove_plan, depth: 0.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

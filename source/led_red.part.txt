@@ -1,0 +1,11 @@
+partdown 2
+part "Dioda LED 5 mm czerwona" {
+  bought
+  designation "Dioda LED 5 mm czerwona, 20 mA"
+  mass 0.4 g
+  color "#ff2a2a"
+  // It goes in from behind, tip first.
+  sketch half on xz { half = polygon([[0, 1.2], [2.9, 1.2], [2.9, 0.05], [2.5, 0.05], [2.5, -5], [1.8, -6.8], [0, -7.5]]) }
+  bulb = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

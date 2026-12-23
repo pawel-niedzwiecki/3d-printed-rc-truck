@@ -1,0 +1,14 @@
+partdown 2
+part "Regulator ESC" {
+  bought
+  designation "Regulator bezszczotkowy 80-120 A, 3S, wodoodporny, z wentylatorem, maks. 48 x 38 x 34 mm"
+  mass 105 g
+  color "#6d757e"
+  sketch plan on xy(44) { body = rect(46, 36, center: [36, -45], corner: 2) }
+  body = extrude(plan, 22)
+  sketch fin_plan on body.top { fins = repeat(rect(46, 1.6), at: [[36, -61], [36, -57], [36, -53], [36, -49], [36, -45], [36, -41], [36, -37], [36, -33], [36, -29]]) }
+  fins = extrude(fin_plan, 5)
+  sketch fan_plan on xy(71) { fan = rect(30, 30, center: [36, -45], corner: 2) - circle(d: 27, center: [36, -45]) + circle(d: 12, center: [36, -45]) + rect(28, 3, center: [36, -45]) + rect(3, 28, center: [36, -45]) }
+  fan = extrude(fan_plan, 7)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
